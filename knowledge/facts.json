@@ -1,0 +1,38 @@
+{
+ "price": {
+  "en": "€4.99",
+  "de": "4,99 €"
+ },
+ "serverVersion": "2.3.0",
+ "setupVersion": "1.3.0",
+ "appVersion": "1.0.1",
+ "awayServer": "2.2.0",
+ "remoteApp": "1.0.1",
+ "kidsServer": "2.3.0",
+ "kidsApp": "1.1.0",
+ "minOS": {
+  "en": "tvOS 18, iOS 18, iPadOS 18 or macOS 15 (Mac with M1 or newer)",
+  "de": "tvOS 18, iOS 18, iPadOS 18 oder macOS 15 (Mac ab M1)"
+ },
+ "appStore": "https://apps.apple.com/app/id6846833034",
+ "website": "https://cinevia-app.github.io",
+ "repo": "https://github.com/cinevia-app/cinevia",
+ "repoApp": "https://github.com/cinevia-app/cinevia-apple",
+ "repoSetup": "https://github.com/cinevia-app/cinevia-setup",
+ "repoDiscs": "https://github.com/cinevia-app/cinevia-sichern",
+ "serverReleases": "https://github.com/cinevia-app/cinevia/releases",
+ "setupReleases": "https://github.com/cinevia-app/cinevia-setup/releases",
+ "discussions": "https://github.com/cinevia-app/cinevia/discussions",
+ "issues": "https://github.com/cinevia-app/cinevia/issues",
+ "installGuide": "https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md",
+ "operationsGuide": "https://github.com/cinevia-app/cinevia/blob/main/docs/operations.md",
+ "clientsGuide": "https://github.com/cinevia-app/cinevia/blob/main/docs/mcp-clients.md",
+ "support": "support@juergenkoller.software",
+ "installCommand": "curl -fsSL https://github.com/cinevia-app/cinevia/releases/latest/download/install.sh | sudo bash",
+ "setupCommand": "claude mcp add cinevia-setup -- npx -y github:cinevia-app/cinevia-setup",
+ "macNote": {
+  "en": "On a Mac with M1 or newer the App Store currently offers the iPad version; the Mac app itself is in Apple's review (as of 30 December 2026).",
+  "de": "Auf dem Mac ab M1 bietet der App Store derzeit die iPad-Fassung an; die eigentliche Mac-App ist in Apples Prüfung (Stand 30. Dezember 2026)."
+ },
+ "company": "Jürgen Koller Software GmbH"
+}

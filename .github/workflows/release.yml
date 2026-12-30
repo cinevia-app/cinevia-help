@@ -1,0 +1,67 @@
+# Release: container image ghcr.io/<org>/cinevia-help (linux/amd64, linux/arm64) plus a GitHub release. Trigger: tag v* (e.g. v0.1.0).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/cinevia-help
+
+jobs:
+  image:
+    name: Docker image (GHCR)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag version = package.json
+        run: |
+          v=$(node -p 'require("./package.json").version')
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME, package.json $v"; exit 1; }
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+          labels: |
+            org.opencontainers.image.title=cinevia-help
+            org.opencontainers.image.licenses=Apache-2.0
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+      - name: Image starts and answers
+        run: scripts/check-image.sh "$IMAGE:${GITHUB_REF_NAME#v}"
+
+  release:
+    name: GitHub release
+    needs: image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: false
+          body: |
+            Container image: `ghcr.io/${{ github.repository_owner }}/cinevia-help:${{ steps.v.outputs.version }}` (linux/amd64, linux/arm64).
+            Public address: https://cinevia-help.juergenkoller.software/mcp (Streamable HTTP, no account).

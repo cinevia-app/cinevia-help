@@ -1,0 +1,18 @@
+{
+ "about": {"en": "What Cinevia is", "de": "Was Cinevia ist"},
+ "hardware": {"en": "Hardware", "de": "Hardware"},
+ "app": {"en": "The apps", "de": "Die Apps"},
+ "install": {"en": "Installing the server", "de": "Server installieren"},
+ "setup": {"en": "Setting up", "de": "Einrichten"},
+ "devices": {"en": "Connecting devices", "de": "Geräte verbinden"},
+ "discs": {"en": "Discs and files", "de": "Discs und Dateien"},
+ "library": {"en": "Library", "de": "Mediathek"},
+ "playback": {"en": "Playback", "de": "Wiedergabe"},
+ "operation": {"en": "Operation", "de": "Betrieb"},
+ "away": {"en": "Away from home", "de": "Unterwegs"},
+ "profiles": {"en": "Profiles and children", "de": "Profile und Kinder"},
+ "privacy": {"en": "Privacy and security", "de": "Datenschutz und Sicherheit"},
+ "assistant": {"en": "Assistants and MCP", "de": "Assistenten und MCP"},
+ "problems": {"en": "Problems", "de": "Probleme"},
+ "contact": {"en": "Help, feedback, contributing", "de": "Hilfe, Rückmeldung, Mitmachen"}
+}

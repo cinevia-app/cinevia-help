@@ -1,0 +1,19 @@
+# Files where German is allowed (glob patterns, relative to the repository root).
+#
+
+
+# German translation for end users
+src/locales/de.ts
+README.de.md
+**/*.de.md
+# The word lists of this check
+scripts/language-check/**
+# Two-language section names, German stop words and patterns of the search, German questions in the tests and the test bench
+knowledge/sections.json
+knowledge/facts.json
+src/search.ts
+src/tools/troubleshoot.ts
+test/**
+eval/**
+src/generated/**
+scripts/build-pages.mjs

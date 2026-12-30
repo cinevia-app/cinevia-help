@@ -1,0 +1,32 @@
+{
+  "name": "@cinevia/help",
+  "version": "0.1.0",
+  "description": "Public MCP server of Cinevia: answers, hardware advice, guided setup, troubleshooting, feedback",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "mcpName": "io.github.cinevia-app/cinevia-help",
+  "bin": {
+    "cinevia-help": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "knowledge": "node scripts/build-knowledge.mjs",
+    "build": "npm run knowledge && tsc -p tsconfig.json && mkdir -p dist/generated && cp src/generated/knowledge.json dist/generated/ && chmod +x dist/index.js",
+    "test": "npm run knowledge && vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "start": "node dist/index.js --http",
+    "language-check": "node scripts/language-check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
