@@ -1,6 +1,6 @@
 {
   "name": "@cinevia/help",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Public MCP server of Cinevia: answers, hardware advice, guided setup, troubleshooting, feedback",
   "license": "Apache-2.0",
   "type": "module",

@@ -117,6 +117,7 @@ describe("over HTTP", () => {
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
     for (const t of tools) {
       expect(t.title).toBeTruthy();
+      expect(t.annotations?.title).toBe(t.title);
       for (const h of ["readOnlyHint", "destructiveHint", "openWorldHint"] as const) expect(typeof t.annotations?.[h]).toBe("boolean");
       expect(t.description).not.toMatch(/€|\$|price|buy|best /i);
     }

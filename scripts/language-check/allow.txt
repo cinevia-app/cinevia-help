@@ -6,6 +6,12 @@
 src/locales/de.ts
 README.de.md
 **/*.de.md
+# Internal working files, never exported to the public repository
+SITZUNGEN.md
+# names the internal session log above (merge=union)
+.gitattributes
+STAND.md
+AUFTRAG-*.md
 # The word lists of this check
 scripts/language-check/**
 # Two-language section names, German stop words and patterns of the search, German questions in the tests and the test bench
@@ -15,5 +21,9 @@ src/search.ts
 src/tools/troubleshoot.ts
 test/**
 eval/**
+docs/directories.md
+directories/chatgpt/plugin.json
 src/generated/**
 scripts/build-pages.mjs
+# Quotes of the German help texts it replaces
+scripts/own-texts.mjs

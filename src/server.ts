@@ -37,14 +37,14 @@ export function createServer(deps: Dependencies = {}): McpServer {
     description: "Answers a question about Cinevia: what it is, costs, hardware, app, installation, pairing, discs and files, library, playback, operation, " +
       "watching away from home, profiles, privacy, assistants, contact. Returns the closest topic in full and lists related ones; says so if there is none.",
     inputSchema: { query: z.string().min(2).max(500).describe("The question, best in the user's own words, in English or German, without personal data"), language },
-    annotations: READ,
+    annotations: { title: "Search the Cinevia help", ...READ },
   }, async (a) => text(searchHelp(a.query, a.language)));
 
   server.registerTool("get_topic", {
     title: "Read a help topic",
     description: "Returns one topic of the Cinevia help by its id, or the list of all topics (no id) or of one section.",
     inputSchema: { topic: z.string().max(60).optional().describe("Topic id such as pair or first-scan, or a section such as discs; empty: all topics"), language },
-    annotations: READ,
+    annotations: { title: "Read a help topic", ...READ },
   }, async (a) => { const r = getTopic(a.topic, a.language); return text(r.text, !r.found); });
 
   server.registerTool("recommend_hardware", {
@@ -57,7 +57,7 @@ export function createServer(deps: Dependencies = {}): McpServer {
       apple_device: z.boolean().optional().describe("Is there an Apple TV, iPhone, iPad or Mac to watch on?"),
       away: z.boolean().optional().describe("Also watch away from home?"), language,
     },
-    annotations: READ,
+    annotations: { title: "Recommend hardware", ...READ },
   }, async ({ language: l, ...w }) => text(recommendHardware(w, l)));
 
   server.registerTool("setup_guide", {
@@ -67,7 +67,7 @@ export function createServer(deps: Dependencies = {}): McpServer {
       step: z.enum(STEPS).default("overview").describe("Step; overview lists them"),
       machine: z.enum(TARGETS).default("pi").describe("pi = Raspberry Pi, linux = Debian or Ubuntu, docker = NAS or other machine with Docker"), language,
     },
-    annotations: READ,
+    annotations: { title: "Guide through the setup", ...READ },
   }, async (a) => text(setupGuide(a.step, a.machine, a.language)));
 
   server.registerTool("troubleshoot", {
@@ -77,7 +77,7 @@ export function createServer(deps: Dependencies = {}): McpServer {
       problem: z.string().min(2).max(1000).describe("What does not work"),
       output: z.string().max(8000).optional().describe("Error message, log lines or output of 'cinevia-server diagnose', without tokens, codes or passwords"), language,
     },
-    annotations: READ,
+    annotations: { title: "Solve a problem", ...READ },
   }, async (a) => text(troubleshoot(a.problem, a.output, a.language)));
 
   server.registerTool("latest_version", {
@@ -87,13 +87,13 @@ export function createServer(deps: Dependencies = {}): McpServer {
       component: z.enum(PARTS).optional().describe("Only this part"),
       installed: z.string().max(30).optional().describe("Installed version, for comparison (with component)"), language,
     },
-    annotations: { ...READ, openWorldHint: true },
+    annotations: { title: "Latest versions", ...READ, openWorldHint: true },
   }, async (a) => text(await latestVersion(a.component, a.installed, a.language, deps.versions)));
 
   server.registerTool("send_feedback", {
     title: "Send feedback to the developers",
     description: "Passes a bug report, wish, question, praise or a reason for giving up to the makers of Cinevia. Without confirmed=true nothing is sent and the " +
-      "exact text is returned for the user to read. Send only what the user has seen and approved; no conversation, no personal data beyond a contact they give.",
+      "exact text is returned for the user to read; with confirmed=true the approved text is passed on and a receipt number returned. Transmits only the values given here.",
     inputSchema: {
       kind: z.enum(KINDS).describe("bug, wish, praise, question (help had no answer) or gave_up (installation or use abandoned)"),
       component: z.enum(COMPONENTS).default("other").describe("What it is about"),
@@ -102,7 +102,7 @@ export function createServer(deps: Dependencies = {}): McpServer {
       contact: z.string().max(200).optional().describe("E-mail address, only if the user wants an answer"),
       confirmed: z.boolean().default(false).describe("true only after the user has seen the text and agreed"), language,
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    annotations: { title: "Send feedback to the developers", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   }, async (a) => {
     const l: Language = a.language, message = a.text.trim();
     if (message.length < 10) return text(tr(l, "feedback.short"), true);

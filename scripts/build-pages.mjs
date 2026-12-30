@@ -49,9 +49,9 @@ function blocks(text, lang) {
 
 const TEXT = {
   en: { path: "en/help", up: "../../", home: "../", title: "Help", intro: "Answers to the questions people ask most, by topic. Your assistant can look them up as well.", other: "Deutsch", more: "More",
-    support: "https://juergenkoller.software/en/cinevia/support/", privacy: "../privacy/", privacyName: "Privacy", imprint: "Imprint", skip: "Skip to content", nav: "Main navigation", topics: "Topics" },
+    support: "https://juergenkoller.software/en/cinevia/support/", privacy: "../privacy/", privacyName: "Privacy", terms: "terms/", termsName: "Terms", imprint: "Imprint", skip: "Skip to content", nav: "Main navigation", topics: "Topics" },
   de: { path: "hilfe", up: "../", home: "../", title: "Hilfe", intro: "Antworten auf die häufigsten Fragen, nach Themen. Auch dein Assistent kann sie nachschlagen.", other: "English", more: "Mehr dazu",
-    support: "https://juergenkoller.software/cinevia/support/", privacy: "../datenschutz/", privacyName: "Datenschutz", imprint: "Impressum", skip: "Zum Inhalt springen", nav: "Hauptnavigation", topics: "Themen" },
+    support: "https://juergenkoller.software/cinevia/support/", privacy: "../datenschutz/", privacyName: "Datenschutz", terms: "bedingungen/", termsName: "Bedingungen", imprint: "Impressum", skip: "Zum Inhalt springen", nav: "Hauptnavigation", topics: "Themen" },
 };
 const SITE = knowledge.facts.website;
 
@@ -100,7 +100,7 @@ ${sections.map(([s, n]) => `  <h2 id="section-${s}">${esc(n[lang])}</h2>\n${inSe
 <footer class="fuss">
   <div class="huelle">
     <span>© 2026 Jürgen Koller Software GmbH</span>
-    <span><a href="${t.support}">Support</a> · <a href="${t.privacy}">${t.privacyName}</a> · <a href="https://juergenkoller.software">${t.imprint}</a></span>
+    <span><a href="${t.support}">Support</a> · <a href="${t.privacy}">${t.privacyName}</a> · <a href="${t.terms}">${t.termsName}</a> · <a href="https://juergenkoller.software">${t.imprint}</a></span>
   </div>
 </footer>
 </body>
