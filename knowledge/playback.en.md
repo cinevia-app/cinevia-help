@@ -209,7 +209,7 @@ An additional program beside the server that does work **once, beforehand**; it 
 
 **You need it if** you have DVD images and watch on the Apple TV, or films whose sound is only DTS, DTS-HD or TrueHD. For the sound also switch on "Companion audio automatically" in the browser under "Settings"; it is off at first. With Blu-rays and 4K with Dolby Digital you do not.
 
-**Installing** on the server: `sudo apt install ffmpeg curl`, then from the unpacked archive `sudo ./install-server.sh --converter --without-server`. On a Pi 5, a DVD runs at about 2.4 times normal speed, so a two-hour film takes about 50 minutes. You choose a night window under "Settings". On another machine: [[converter-elsewhere]].
+**Installing** on the server: `sudo apt update && sudo apt install -y ffmpeg curl`, then from the unpacked archive `sudo ./install-server.sh --converter --without-server`. On a Pi 5, a DVD runs at about 2.4 times normal speed, so a two-hour film takes about 50 minutes. You choose a night window under "Settings". On another machine: [[converter-elsewhere]].
 
 **No upscaling:** a DVD keeps its 720 x 576 points. **Watching meanwhile** is possible; the converter runs with low priority.
 

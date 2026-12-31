@@ -1,3 +1,26 @@
+## quick-start | Quick start with your AI assistant
+? Can you set up everything for me, server and app? | Can you install Cinevia for me? | Set up Cinevia completely, the server and the app on my iPhone | Can my AI assistant install Cinevia? | How do I get started with Cinevia and an assistant? | quick start | How do I get started? | Please do the whole installation for me | Install Cinevia on my Raspberry Pi | Set it up for me | getting started with AI | Install the app on my phone and the server on my Raspberry Pi
+@ setup/src/server.ts, setup/src/ssh.ts, docs/installation.md, docs/mcp-clients.md, eval/journey in cinevia-setup
+> {{website}}/en/quick-start/
+Paste this into your assistant:
+
+> Help me set up Cinevia, from the first question to the first film. Instructions: {{website}}/en/quick-start/ . Go one step at a time and ask me before every change.
+
+**How much the assistant can do depends on where it runs:**
+- **On your computer** (Claude Code, Claude Desktop, Codex, Cursor): it installs the server itself. For that, add the helper cinevia-setup, in Claude Code: `{{setupCommand}}`. The helper needs Node.js 20 or newer on your computer and SSH access with a key to the machine that becomes the server: [[ssh-key]].
+- **On the phone or in the web browser:** it cannot reach your home. It leads you with the public help `{{helpServer}}` (in Claude: connector "Cinevia Help"), and you enter the commands yourself: [[first-time-linux]].
+
+**You want the assistant to do as much as possible?** Then use one on your computer, with cinevia-setup.
+
+**The way**
+1. Clarify: which machine becomes the server (any computer with 64-bit Linux, for example a Raspberry Pi 4 or 5 or an old PC, or a 64-bit NAS with Docker: [[hardware-minimum]]), where are the films, which Apple device plays them ({{minOS}})?
+2. Check the machine, install the server.
+3. Open the web page of the server, create the access (no user name, no password), choose the film folder: [[first-access]].
+4. Load the app: [[get-the-app]]. Pair it: the **server shows** a six-digit code, you **type it into the app**: [[pair]].
+5. Play a film. For daily use, connect the assistant with your server: [[connect-assistant]].
+
+**You always do yourself,** no assistant can: buy and load the app in the App Store ({{price}} once), create the first access in the browser (one click, Cinevia has no passwords), enter the pairing code in the app, create the token for the assistant. If the server machine asks for its own administrator password, type it there, never into the chat.
+
 ## guide-links | Where the instructions are
 ? Where is the guide? | manual | documentation | Where are the instructions?
 @ public repositories
@@ -67,7 +90,7 @@ On a Raspberry Pi 4/5, Debian 12+ or Ubuntu 22.04+ (64-bit):
 
 It checks the system and the checksum, creates a user `cinevia` and the service, and mounts attached disks that are not mounted yet under `/srv/cinevia/<name>` (entry in `/etc/fstab`, no formatting; not with `--without-disks`). Then open `https://<name>.local:8443/web/` ([[first-access]]).
 
-Useful options after downloading the file: `--dry-run` (only show), `--source /srv/films`, `--port 9443` (first installation), `--non-interactive` (no questions), `--without-disks`, `--without-converter`. The converter is included; it needs `sudo apt install ffmpeg`. With the pipe: `... | sudo bash -s -- --source /srv/films`.
+Useful options after downloading the file: `--dry-run` (only show), `--source /srv/films`, `--port 9443` (first installation), `--non-interactive` (no questions), `--without-disks`, `--without-converter`. The converter is included; it needs `sudo apt update && sudo apt install -y ffmpeg`. With the pipe: `... | sudo bash -s -- --source /srv/films`.
 
 ## install-docker | Installing with Docker Compose
 ? How do I install with Docker Compose? | docker-compose.yml | container | docker run

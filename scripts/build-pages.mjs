@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Writes the same knowledge for people and search engines: help pages (en, de) in the look of the website, and llms-full.txt.
-//   node scripts/build-pages.mjs <website folder>      writes hilfe/index.html, en/help/index.html, llms-full.txt
-import { mkdirSync, writeFileSync } from "node:fs";
+//   node scripts/build-pages.mjs <website folder>      writes hilfe/index.html, en/help/index.html, the pages in PAGES, llms-full.txt, sitemap.xml
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { inSection, knowledge, render } from "../dist/knowledge.js";
 
 const target = process.argv[2];
 if (!target) { console.error("usage: build-pages.mjs <website folder>"); process.exit(2); }
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Where a reference to a topic leads: on the help page to its anchor, on the other pages to the help page unless the topic is there. */
+let anchor = (id) => `#${id}`;
 
 /** Inline Markdown of the knowledge base: code, bold, addresses, [[id]]. Code first, so nothing inside it is touched. */
 function inline(s, lang) {
@@ -17,7 +20,7 @@ function inline(s, lang) {
       .replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, (u) => `<a href="${u}">${u}</a>`)
       .replace(/\[\[([a-z0-9-]+)\]\]/g, (_, id) => {
         const e = knowledge.entries.find((x) => x.id === id);
-        return `<a href="#${id}">${esc(e[lang].title)}</a>`;
+        return `<a href="${anchor(id)}">${esc(e[lang].title)}</a>`;
       });
   }).join("");
 }
@@ -32,6 +35,7 @@ function blocks(text, lang) {
     const f = /^(\s*)```/.exec(line);
     if (f) { if (fence) { out.push(`<pre><code>${esc(fence.lines.map((l) => l.slice(fence.indent)).join("\n"))}</code></pre>`); fence = null; } else { flush(); if (!f[1]) close(); fence = { indent: f[1].length, lines: [] }; } continue; }
     if (fence) { fence.lines.push(line); continue; }
+    if (line.startsWith("> ")) { flush(); close(); out.push(`<blockquote><p>${inline(line.slice(2), lang)}</p></blockquote>`); continue; }
     const item = /^(\s*)(-|\d+\.)\s+(.*)$/.exec(line);
     if (item) {
       flush();
@@ -109,6 +113,73 @@ ${sections.map(([s, n]) => `  <h2 id="section-${s}">${esc(n[lang])}</h2>\n${inSe
   mkdirSync(join(target, t.path), { recursive: true });
   writeFileSync(join(target, t.path, "index.html"), html);
 }
+// Pages of their own for the questions people and assistants search for without knowing the name; first topic = heading and description
+const PAGES = [
+  { en: "en/quick-start", de: "schnelleinstieg", topics: ["quick-start", "first-time-linux", "ssh-key", "get-the-app", "pair", "connect-assistant"],
+    about: { en: "Let your AI assistant set up Cinevia, the open media server for Apple TV: what it does itself, what you do, step by step from the first question to the first film.",
+      de: "Lass deinen KI-Assistenten Cinevia einrichten, den offenen Medienserver für Apple TV: was er selbst macht, was du machst, Schritt für Schritt bis zum ersten Film." } },
+  { en: "en/media-server-with-mcp", de: "medienserver-mit-mcp", topics: ["mcp-media-server", "assistant-can", "hardware-minimum", "compare-jellyfin", "compare-plex", "compare-infuse", "cost"],
+    about: { en: "Open-source media server for Apple TV, iPhone, iPad and Mac with a built-in MCP server: Claude, Codex and other assistants install it on a Raspberry Pi and control it.",
+      de: "Quelloffener Medienserver für Apple TV, iPhone, iPad und Mac mit eingebautem MCP-Server: Claude, Codex und andere Assistenten richten ihn auf dem Raspberry Pi ein und bedienen ihn." } },
+];
+for (const p of PAGES) for (const lang of ["en", "de"]) {
+  const t = TEXT[lang], o = lang === "en" ? "de" : "en", up = "../".repeat(p[lang].split("/").length);
+  const list = p.topics.map((id) => knowledge.entries.find((e) => e.id === id) ?? (() => { throw new Error(`unknown topic ${id}`); })());
+  anchor = (id) => (p.topics.includes(id) ? `#${id}` : `${up}${t.path}/#${id}`);
+  const title = list[0][lang].title;
+  const body = list.map((e, i) => `${i ? `  <h2 id="${e.id}">${esc(e[lang].title)}</h2>\n` : ""}${blocks(e[lang].text, lang)}`).join("\n");
+  const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)} – Cinevia</title>
+  <meta name="description" content="${esc(p.about[lang])}">
+  <link rel="canonical" href="${SITE}/${p[lang]}/">
+  <link rel="alternate" hreflang="${lang}" href="${SITE}/${p[lang]}/">
+  <link rel="alternate" hreflang="${o}" href="${SITE}/${p[o]}/">
+  <meta property="og:title" content="${esc(title)} – Cinevia">
+  <meta property="og:description" content="${esc(p.about[lang])}">
+  <meta property="og:image" content="${SITE}/assets/bilder/social-preview.png">
+  <link rel="icon" href="${up}assets/bilder/favicon.ico" sizes="48x48">
+  <meta name="theme-color" content="#111318">
+  <link rel="stylesheet" href="${up}assets/style.css">
+</head>
+<body>
+<!-- Generated by cinevia-help, scripts/build-pages.mjs. Change the texts there, not here. -->
+<a class="sprung" href="#content">${t.skip}</a>
+<header class="kopf">
+  <div class="huelle">
+    <a class="marke" href="${lang === "en" ? "../" : up}"><img src="${up}assets/bilder/logo.png" width="36" height="36" alt="">Cinevia</a>
+    <nav aria-label="${t.nav}">
+      <ul>
+        <li><a href="${up}${t.path}/">${t.title}</a></li>
+        <li><a href="${t.support}">Support</a></li>
+        <li><a href="${up}${p[o]}/" hreflang="${o}" lang="${o}">${t.other}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="huelle text">
+  <h1 id="${list[0].id}">${esc(title)}</h1>
+${body}
+</main>
+<footer class="fuss">
+  <div class="huelle">
+    <span>© 2026 Jürgen Koller Software GmbH</span>
+    <span><a href="${t.support}">Support</a> · <a href="${up}${lang === "en" ? "en/privacy" : "datenschutz"}/">${t.privacyName}</a> · <a href="https://juergenkoller.software">${t.imprint}</a></span>
+  </div>
+</footer>
+</body>
+</html>
+`;
+  mkdirSync(join(target, p[lang]), { recursive: true });
+  writeFileSync(join(target, p[lang], "index.html"), html);
+}
+// Every folder with a page, without the forwarding ones
+const pages = readdirSync(target, { recursive: true }).map(String).filter((f) => /(^|\/)index\.html$/.test(f) && !/(^|\/)support\//.test(f) && !f.startsWith("."))
+  .map((f) => f.replace(/index\.html$/, "")).sort();
+writeFileSync(join(target, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(target, "llms-full.txt"), `# Cinevia: the whole help\n\n> Generated from the knowledge base that the public help server uses. "get_topic x" refers to the topic with this id.\n\n` +
   Object.entries(knowledge.sections).map(([s, n]) => `## ${n.en}\n\n${inSection(s).map((e) => render(e, "en").replace(/^# /, "### ") + `\n(id: ${e.id})`).join("\n\n")}`).join("\n\n") + "\n");
 console.log(`written to ${target}: help pages in English and German, llms-full.txt`);

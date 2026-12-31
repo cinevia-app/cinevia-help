@@ -14,8 +14,8 @@ import { STEPS, TARGETS, setupGuide } from "../src/tools/guide.js";
 import { recommendHardware } from "../src/tools/hardware.js";
 import { searchHelp } from "../src/tools/help.js";
 import { signTopics, troubleshoot } from "../src/tools/troubleshoot.js";
-import { compare, latestVersion } from "../src/tools/version.js";
-import { forget, latest } from "../src/versions.js";
+import { latestVersion } from "../src/tools/version.js";
+import { compare, forget, latest } from "../src/versions.js";
 
 describe("knowledge", () => {
   it("finds every topic by each of its own questions", () => {
@@ -61,6 +61,37 @@ describe("tools", () => {
     const r = await latest("server", 0, off);
     expect(r).toMatchObject({ live: false, version: knowledge.facts.serverVersion });
     expect(await latestVersion("server", "2.0.0", "en", async () => r)).toContain("is older");
+    forget();
+  });
+});
+
+describe("the first contact", () => {
+  it("answers requests to set up everything with the quick start", () => {
+    const asked: Array<[string, "de" | "en"]> = [
+      ["Kannst du mir Cinevia komplett einrichten, App auf dem iPhone installieren und den Server?", "de"],
+      ["Richte mir Cinevia bitte ein", "de"], ["Installier mir das alles auf dem Raspberry Pi und meinem Apple TV", "de"],
+      ["Kannst du das für mich installieren?", "de"], ["Wie fange ich an?", "de"],
+      ["Can you set up Cinevia for me, the server and the app on my phone?", "en"], ["Install Cinevia on my Raspberry Pi", "en"],
+      ["Please do the whole installation for me", "en"], ["How do I get started?", "en"],
+    ];
+    const wrong = asked.filter(([q, l]) => search(q, l, 1)[0]?.entry.id !== "quick-start").map(([q, l]) => `${q}: ${search(q, l, 3).map((h) => h.entry.id).join(", ")}`);
+    expect(wrong).toEqual([]);
+  });
+  it("says where the assistant's reach ends", () => {
+    for (const l of ["en", "de"] as const) {
+      const t = render(knowledge.entries.find((e) => e.id === "quick-start")!, l);
+      for (const s of ["App Store", "cinevia-setup", "cinevia-help.juergenkoller.software/mcp", "ssh-key"]) expect(t).toContain(s);
+      expect(setupGuide("overview", "pi", l)).toContain("quick-start");
+    }
+  });
+  it("does not believe an outdated answer of the App Store", async () => {
+    const store = (version: string) => (async (u: string) => { asked.push(u); return { json: async () => ({ results: [{ version }] }) }; }) as unknown as typeof fetch;
+    const asked: string[] = [];
+    forget();
+    expect(await latest("app", 0, store("1.0"))).toMatchObject({ version: knowledge.facts.appVersion, live: false });
+    forget();
+    expect(await latest("app", 7_200_000, store("99.1"))).toMatchObject({ version: "99.1", live: true });
+    expect(new Set(asked).size).toBe(2);
     forget();
   });
 });

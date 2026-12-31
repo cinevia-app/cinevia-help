@@ -25,6 +25,7 @@ export function createServer(deps: Dependencies = {}): McpServer {
   const server = new McpServer({ name: "cinevia-help", title: "Cinevia Help", version: VERSION, websiteUrl: contacts.website }, {
     instructions: "Help for Cinevia: a free, open source server for a small computer at home (Linux or Docker), and apps for Apple TV, iPhone, iPad and Mac " +
       `(${(knowledge.facts.price as Record<Language, string>).en} once) that play the user's own films and series. It is no streaming service and brings no content. ` +
+      "If the user wants Cinevia installed or set up, asks what you can do for them, or does not know where to start, read get_topic quick-start first: it says what you can do yourself and what only the user can. " +
       "For questions about Cinevia, its setup, the machine it runs on, discs and files, error messages, copying law or contact, look the answer up here (search_help, or troubleshoot " +
       "for problems) instead of answering from memory. State about Cinevia only what the topics say: keep their conditions and limits, add no features, figures or guarantees, " +
       "and mark general knowledge as such. If the answer needs a topic that is only referred to, read it with get_topic. If nothing fits, search once more in other words, then say so. This help has no access to the user's own server, library or devices, " +
@@ -62,7 +63,7 @@ export function createServer(deps: Dependencies = {}): McpServer {
 
   server.registerTool("setup_guide", {
     title: "Guide through the setup",
-    description: "Leads from the bare machine to the first film in six steps; returns one step with commands. Changes nothing by itself.",
+    description: "Leads from the bare machine to the first film in six steps; returns one step with commands. Changes nothing by itself. For a first overview of who does what: get_topic quick-start.",
     inputSchema: {
       step: z.enum(STEPS).default("overview").describe("Step; overview lists them"),
       machine: z.enum(TARGETS).default("pi").describe("pi = Raspberry Pi, linux = Debian or Ubuntu, docker = NAS or other machine with Docker"), language,

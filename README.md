@@ -8,6 +8,8 @@ It knows nothing about your own server, library or devices. For those, connect y
 [your server](https://github.com/cinevia-app/cinevia/blob/main/docs/mcp-clients.md) or use
 [cinevia-setup](https://github.com/cinevia-app/cinevia-setup) on your computer.
 
+**New here?** [Quick start with your AI assistant](https://cinevia-app.github.io/en/quick-start/).
+
 ## Tools
 
 | Tool | What for |
@@ -51,6 +53,8 @@ Each English topic names its sources (`@`). The same knowledge feeds the website
 `node scripts/build-pages.mjs <website folder>`.
 
 `eval/bench.mjs` asks a real model questions that are not in the knowledge base and has a second one judge the answers.
+`eval/discovery.mjs` asks assistants with web search, mostly without the name, whether they find Cinevia. The whole way from the first question to the
+first film is tested in cinevia-setup, `eval/journey`.
 
 | Variable | Meaning |
 |---|---|

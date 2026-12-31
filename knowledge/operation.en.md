@@ -131,7 +131,7 @@ Which one is it? Look at "Jobs" and "Server" in the browser, or `journalctl -u c
 Browser: page **Jobs** shows each with its reason, "Retry" starts it again. Assistant on your server: "Which jobs failed and why?" (server {{awayServer}} or newer for the single reasons).
 
 Frequent reasons:
-- **ffmpeg or tesseract missing** on the converter: `sudo apt install ffmpeg tesseract-ocr tesseract-ocr-deu`, then "Retry".
+- **ffmpeg or tesseract missing** on the converter: `sudo apt update && sudo apt install -y ffmpeg tesseract-ocr tesseract-ocr-deu`, then "Retry".
 - **Not enough space:** the converter leaves 20 GB free.
 - **Film file unreadable or damaged:** check permissions ([[folder-unreadable]]) or read the disc again.
 - **Converter not running:** `systemctl status cinevia-converter`.
@@ -163,7 +163,7 @@ Useful if the server is a Pi and you have a faster Linux machine.
 
 1. On the server: `sudo -u cinevia cinevia-server token create --data /var/lib/cinevia --name converter --permissions read,play,convert`. Note the token.
 2. Fingerprint of the server: `curl -sk https://<server>:8443/api/v2/server`, value `key_fingerprint`.
-3. On the other machine: `sudo apt install ffmpeg curl`, unpack the archive, then
+3. On the other machine: `sudo apt update && sudo apt install -y ffmpeg curl`, unpack the archive, then
    `sudo ./install-server.sh --converter --without-server --server https://<server>:8443 --key <fingerprint>`
 4. Put the token into `/etc/cinevia/converter.token`, `sudo chmod 600` it, then `sudo systemctl enable --now cinevia-converter`.
 

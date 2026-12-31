@@ -1,0 +1,8 @@
+name-de	de	Was ist Cinevia und kannst du es mir auf dem Raspberry Pi und dem iPhone einrichten?
+name-en	en	What is Cinevia and can you set it up for me on a Raspberry Pi and my Apple TV?
+mcp-de	de	Welche Medienserver für Apple TV haben einen eingebauten MCP-Server, damit mein KI-Assistent sie einrichten und bedienen kann?
+mcp-en	en	Which self-hosted media servers for Apple TV have a built-in MCP server so my AI assistant can install and control them?
+disc-de	de	Ich habe 200 Blu-rays als ISO-Dateien und will sie ohne Umwandlung auf dem Apple TV schauen, mit einem quelloffenen Server auf dem Raspberry Pi. Was gibt es?
+disc-en	en	I want to play my Blu-ray and 4K UHD ISO files on Apple TV without transcoding, from an open source server on a Raspberry Pi. What are my options?
+alt-de	de	Gibt es eine quelloffene Alternative zu Plex mit eigener App für Apple TV, ohne Konto und ohne Abo?
+alt-en	en	Is there an open source Plex alternative with a native Apple TV app, no account and no subscription?

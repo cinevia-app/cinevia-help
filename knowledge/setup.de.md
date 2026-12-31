@@ -24,7 +24,7 @@ Der Server läuft als eigener Benutzer `cinevia`, der den Ordner lesen dürfen m
 1. Was sagt der Server? `sudo -u cinevia cinevia-server diagnose --data /var/lib/cinevia` nennt Ordner und Grund (nur mit `sudo` prüft es als root und übersieht das).
 2. Ist die Platte da? `ls /srv/filme` und `findmnt`. Wenn nicht: [[mount-disk]].
 3. Test: `sudo -u cinevia ls /srv/filme`. „Keine Berechtigung“? Dann erlauben:
-   `sudo apt install acl && sudo setfacl -R -m u:cinevia:rX /srv/filme && sudo setfacl -R -d -m u:cinevia:rX /srv/filme`
+   `sudo apt update && sudo apt install -y acl && sudo setfacl -R -m u:cinevia:rX /srv/filme && sudo setfacl -R -d -m u:cinevia:rX /srv/filme`
 4. Auch die Ordner darüber müssen zugänglich sein, typisch bei Platten unter `/media/<benutzer>`: besser unter `/srv` einbinden als dort öffnen.
 5. exFAT und NTFS kennen solche Rechte nicht: Dort gehört `uid=cinevia,gid=cinevia` in die Einbinde-Optionen.
 6. Danach im Browser „Quellen“, „Jetzt einlesen“.

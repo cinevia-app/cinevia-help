@@ -1,16 +1,9 @@
 import type { Language } from "../constants.js";
-import { type Release, latest } from "../versions.js";
+import { type Release, compare, latest } from "../versions.js";
 import { tr } from "../locales.js";
 
 export const PARTS = ["server", "app", "setup"] as const;
 type Part = (typeof PARTS)[number];
-
-export function compare(a: string, b: string): number {
-  const n = (s: string) => s.replace(/^v/, "").split(/[-+ ]/)[0].split(".").map((x) => Number(x) || 0);
-  const x = n(a), y = n(b);
-  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) < (y[i] ?? 0) ? -1 : 1;
-  return 0;
-}
 
 export async function latestVersion(part: Part | undefined, installed: string | undefined, lang: Language,
   ask: (p: Part) => Promise<Release> = latest): Promise<string> {

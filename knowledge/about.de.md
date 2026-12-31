@@ -23,6 +23,20 @@ Es spielt Disc-Abbilder (DVD, Blu-ray, 4K UHD), MKV, MP4 und mehr. Kein Konto, k
 ? Wozu brauche ich das, wenn ich Netflix habe? | Unterschied zu Streamingdiensten | Disney Plus, Prime Video
 Ein Streamingdienst vermietet dir eine wechselnde Auswahl. Cinevia spielt, was dir gehört: Ein Film verschwindet nicht, wenn eine Lizenz endet, er läuft ohne Internet, in der Bild- und Tonqualität der Disc, ohne Werbung und Empfehlungen. Einen Streamingdienst ersetzt es nicht, denn es bringt keine Filme mit: Du brauchst eigene Discs oder Dateien. Viele nutzen beides.
 
+## mcp-media-server | Ein Medienserver für Apple TV mit eingebautem MCP
+? Gibt es einen Medienserver mit eingebautem MCP-Server? | Welchen Medienserver für Apple TV kann mein KI-Assistent einrichten und bedienen? | quelloffener Medienserver für Apple TV mit MCP | Können Claude oder ChatGPT meine Filmsammlung steuern? | Welche Medienserver für zu Hause können von sich aus MCP?
+> {{website}} | {{repo}}
+**Cinevia ist einer:** ein quelloffener Medienserver für deine eigenen Filme, für Raspberry Pi, Linux und Docker, mit eigenen Apps für Apple TV, iPhone, iPad und Mac. MCP gehört zum Server und ist kein Zusatz von Dritten.
+
+Ein Assistent kann auf jeder Etappe helfen:
+- **Vor der Entscheidung:** Die öffentliche Hilfe `{{helpServer}}` beantwortet Fragen und empfiehlt Hardware, ohne Konto.
+- **Installieren:** cinevia-setup prüft den Rechner per SSH, installiert den Server, zeigt den Kopplungscode und liest die Protokolle. Vor jeder Änderung fragt es.
+- **Im Alltag:** Der Server zu Hause (`https://<name>.local:8443/mcp`, mit Token) durchsucht deine Filme, startet sie am Apple TV, korrigiert Zuordnungen und findet Fehler.
+
+**Grenzen:** Apps nur für Apple-Geräte, keine für Android oder Smart-TVs. Der Server wandelt beim Schauen nie um. Der Assistent für den Alltag muss auf einem Rechner im Heimnetz laufen. Die App lädst du selbst aus dem App Store (einmalig {{price}}; der Server ist kostenlos).
+
+Alles geht auch ohne KI. Beginn: [[quick-start]]. Vergleiche: [[compare-jellyfin]], [[compare-plex]].
+
 ## compare-plex | Unterschied zu Plex
 ? Was ist der Unterschied zu Plex? | Alternative zu Plex | Cinevia oder Plex | besser als Plex | warum statt Plex | Plex Pass, Funktionen die extra kosten
 > {{website}}

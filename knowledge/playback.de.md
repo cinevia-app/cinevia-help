@@ -187,7 +187,7 @@ Ein zusätzliches Programm neben dem Server, das Arbeit **einmal im Voraus** erl
 
 **Du brauchst ihn,** wenn du DVD-Abbilder hast und am Apple TV schaust, oder Filme, deren Ton nur in DTS, DTS-HD oder TrueHD vorliegt. Für den Ton im Browser unter „Einstellungen“ zusätzlich „Begleitton automatisch“ einschalten; es ist anfangs aus. Bei Blu-rays und 4K mit Dolby Digital nicht.
 
-**Installieren** am Server: `sudo apt install ffmpeg curl`, dann aus dem entpackten Archiv `sudo ./install-server.sh --converter --without-server`. Auf einem Pi 5 läuft eine DVD mit etwa 2,4-facher Geschwindigkeit, ein Zweistundenfilm braucht also rund 50 Minuten. Ein Nachtfenster wählst du unter „Einstellungen“. Auf einem anderen Rechner: [[converter-elsewhere]].
+**Installieren** am Server: `sudo apt update && sudo apt install -y ffmpeg curl`, dann aus dem entpackten Archiv `sudo ./install-server.sh --converter --without-server`. Auf einem Pi 5 läuft eine DVD mit etwa 2,4-facher Geschwindigkeit, ein Zweistundenfilm braucht also rund 50 Minuten. Ein Nachtfenster wählst du unter „Einstellungen“. Auf einem anderen Rechner: [[converter-elsewhere]].
 
 **Kein Hochrechnen:** Eine DVD behält ihre 720 x 576 Punkte. **Nebenbei schauen** geht; der Umwandler läuft mit niedriger Priorität.
 

@@ -27,7 +27,7 @@ The server runs as its own user `cinevia`, who must be allowed to read the folde
 1. What does the server say? `sudo -u cinevia cinevia-server diagnose --data /var/lib/cinevia` names the folder and the reason (with plain `sudo` it checks as root and misses this).
 2. Is the disk there? `ls /srv/films` and `findmnt`. If not: [[mount-disk]].
 3. Test: `sudo -u cinevia ls /srv/films`. "Permission denied"? Then allow it:
-   `sudo apt install acl && sudo setfacl -R -m u:cinevia:rX /srv/films && sudo setfacl -R -d -m u:cinevia:rX /srv/films`
+   `sudo apt update && sudo apt install -y acl && sudo setfacl -R -m u:cinevia:rX /srv/films && sudo setfacl -R -d -m u:cinevia:rX /srv/films`
 4. The folders above must be accessible too, typically with disks under `/media/<user>`: better mount them under `/srv` than open them.
 5. exFAT and NTFS know no such permissions: there `uid=cinevia,gid=cinevia` belongs in the mount options.
 6. Then in the browser "Sources", "Scan now".

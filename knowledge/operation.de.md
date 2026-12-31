@@ -120,7 +120,7 @@ Was ist es? Sieh im Browser unter „Aufträge“ und „Server“ nach, oder `j
 Browser: Die Seite **Aufträge** zeigt jeden mit seinem Grund, „Wiederholen“ startet ihn neu. Assistent an deinem Server: „Welche Aufträge sind gescheitert und warum?“ (einzelne Gründe ab Server {{awayServer}}).
 
 Häufige Gründe:
-- **ffmpeg oder tesseract fehlt** beim Umwandler: `sudo apt install ffmpeg tesseract-ocr tesseract-ocr-deu`, dann „Wiederholen“.
+- **ffmpeg oder tesseract fehlt** beim Umwandler: `sudo apt update && sudo apt install -y ffmpeg tesseract-ocr tesseract-ocr-deu`, dann „Wiederholen“.
 - **Zu wenig Platz:** Der Umwandler lässt 20 GB frei.
 - **Filmdatei unlesbar oder beschädigt:** Rechte prüfen ([[folder-unreadable]]) oder die Disc neu einlesen.
 - **Umwandler läuft nicht:** `systemctl status cinevia-converter`.
@@ -150,7 +150,7 @@ Sinnvoll, wenn der Server ein Pi ist und du einen schnelleren Linux-Rechner hast
 
 1. Am Server: `sudo -u cinevia cinevia-server token create --data /var/lib/cinevia --name umwandler --permissions read,play,convert`. Den Token notieren.
 2. Fingerabdruck des Servers: `curl -sk https://<server>:8443/api/v2/server`, Wert `key_fingerprint`.
-3. Am anderen Rechner: `sudo apt install ffmpeg curl`, das Archiv entpacken, dann
+3. Am anderen Rechner: `sudo apt update && sudo apt install -y ffmpeg curl`, das Archiv entpacken, dann
    `sudo ./install-server.sh --converter --without-server --server https://<server>:8443 --key <fingerabdruck>`
 4. Den Token in `/etc/cinevia/converter.token` schreiben, mit `sudo chmod 600` schützen, dann `sudo systemctl enable --now cinevia-converter`.
 
