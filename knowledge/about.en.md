@@ -123,7 +123,7 @@ Cinevia is made by **{{company}}** in Heilbronn, Germany. There is no promise of
 ## languages | Languages
 ? Which languages does Cinevia support? | Is it available in German? | French, Spanish
 @ App Store, Localizable.xcstrings
-App, web interface and assistant tools are available in **English and German**. The app follows the language of the device; the web interface has a switch at the top. Other languages do not exist yet. Audio tracks and subtitles of your films work in every language.
+From version {{timesApp}} the app speaks **all 24 official languages of the EU**, among them English, German, French, Spanish, Italian and Polish; older versions only English and German. It follows the language of the device. Web interface and assistant tools are available in **English and German**; the web interface has a switch at the top. Descriptions and genres of the films also come in German or English only. Audio tracks and subtitles of your films work in every language.
 
 ## try-demo | Trying it out
 ? Can I try it first? | Is there a demo or trial version? | pictures, screenshots, video of the app

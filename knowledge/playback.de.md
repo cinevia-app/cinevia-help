@@ -75,8 +75,22 @@ Cinevia übernimmt die Form des Bildes (4:3 oder 16:9) von der DVD, beim direkte
 2. **Nur dieser Film?** Spiel ihn auf einem anderen Gerät oder in VLC. Auch dort falsch: Disc oder Datei tragen die falsche Form; bei MKV lässt sie sich mit MKVToolNix verlustfrei berichtigen (Anzeigebreite und -höhe oder Seitenverhältnis).
 3. **In VLC richtig, in Cinevia falsch?** Das wäre ein Fehler von uns. Bitte melde Titel, DVD oder MKV und Gerät ([[report-bug]]).
 
+## performance-check | Tempo von Platte, Server, Netz und Gerät prüfen
+? Ist mein Netz schnell genug für 4K? | Leistungsprüfung | Geschwindigkeit messen | Speedtest | Schwachstelle finden | warum lädt es nach, wo hakt es | Ergebnisse exportieren
+**Ab Server {{timesServer}} und App {{timesApp}}:** in der App Einstellungen, **Leistung**, **Leistung prüfen …**, **Prüfung starten**. Das dauert etwa eine Minute, geht nur zu Hause und nur, wenn kein Film läuft.
+
+Gemessen werden Festplatten, Server, Netz und dieses Gerät, nacheinander und zusammen mit einem Film aus deiner Mediathek. Du siehst, ob DVD, Blu-ray und 4K flüssig laufen, welcher Teil bremst und was hilft. Prüfe auf dem Gerät, das ruckelt, und dort, wo es steht.
+
+**Wiedergabe-Mitschrift:** Jede Wiedergabe hinterlässt eine kurze Notiz auf deinem Server: Stocker mit Ursache und den Sekunden davor. Das zeigt, was eine einzelne Messung verpasst. Ab Werk an, 30 Tage aufbewahrt, nur auf deinem eigenen Server; der Schalter ist auf derselben Seite.
+
+**Export:** PDF, Bild, Excel, Webseite, Text, JSON, CSV oder alles als ZIP. Am Apple TV erscheint ein QR-Code; das Handy holt die Dateien im selben Netz, solange die Seite offen ist. Für ein Forum oder unseren Support **Namen weglassen** einschalten.
+
+Ein Assistent, der mit deinem Server verbunden ist, liest die Ergebnisse (`read_performance`), kann aber keine Prüfung starten.
+
 ## stutter | Ein Film ruckelt
 ? Warum ruckelt ein Film? | nicht flüssig | lädt nach | Film hält zum Laden an
+**Zuerst, ab Server {{timesServer}} und App {{timesApp}}:** die App die Ursache finden lassen, Einstellungen, **Leistung** ([[performance-check]]).
+
 **Leichtes, gleichmäßiges Ruckeln bei Kameraschwenks:** Der Fernseher läuft mit 60 Hz, der Film hat 24 Bilder. Apple TV: Einstellungen, Video und Audio, **Inhalt anpassen**, „Bildrate anpassen“ und „Dynamikbereich anpassen“ einschalten. In der App: Einstellungen, Wiedergabe, „Bildrate anpassen“. Der Player erklärt es unter „Warum 60 Hz?“.
 
 **Hält zum Laden an:** Das Netz ist zu langsam. Server und Apple TV per Kabel; zum Testen eine Blu-ray statt 4K spielen ([[wifi-or-cable]]). Nur an einer Stelle? Dann ist die Datei dort vielleicht beschädigt; solche Stellen findet der Server selbst.

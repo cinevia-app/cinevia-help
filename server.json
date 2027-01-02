@@ -5,6 +5,6 @@
   "description": "Help for Cinevia, the open media server for Apple TV with built-in MCP: setup, hardware, fixes",
   "websiteUrl": "https://cinevia-app.github.io/en/",
   "repository": { "url": "https://github.com/cinevia-app/cinevia-help", "source": "github" },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "remotes": [{ "type": "streamable-http", "url": "https://cinevia-help.juergenkoller.software/mcp" }]
 }

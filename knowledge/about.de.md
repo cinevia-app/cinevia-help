@@ -109,7 +109,7 @@ Cinevia kommt von der **{{company}}** in Heilbronn. Eine Zusage über eine feste
 
 ## languages | Sprachen
 ? Welche Sprachen kann Cinevia? | Gibt es Cinevia auf Deutsch? | Französisch, Spanisch
-App, Weboberfläche und Assistenten-Werkzeuge gibt es auf **Deutsch und Englisch**. Die App folgt der Sprache des Geräts, die Weboberfläche hat oben einen Umschalter. Weitere Sprachen gibt es noch nicht. Tonspuren und Untertitel deiner Filme funktionieren in jeder Sprache.
+Die App spricht ab Version {{timesApp}} **alle 24 Amtssprachen der EU**, darunter Deutsch, Englisch, Französisch, Spanisch, Italienisch und Polnisch; ältere Versionen nur Deutsch und Englisch. Sie folgt der Sprache des Geräts. Weboberfläche und Assistenten-Werkzeuge gibt es auf **Deutsch und Englisch**; die Weboberfläche hat oben einen Umschalter. Auch Beschreibungen und Genres der Filme kommen nur auf Deutsch oder Englisch. Tonspuren und Untertitel deiner Filme funktionieren in jeder Sprache.
 
 ## try-demo | Ausprobieren
 ? Kann ich es vorher ausprobieren? | Gibt es eine Demo oder Testversion? | Gibt es Bilder oder ein Video davon?

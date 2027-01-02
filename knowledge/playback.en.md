@@ -83,9 +83,24 @@ Cinevia takes the shape of the picture (4:3 or 16:9) from the DVD, when playing 
 2. **Only this film?** Play it on another device or in VLC. Wrong there too: the disc or file carries the wrong shape; in MKV files it can be corrected without loss in MKVToolNix ("display width/height" or aspect ratio).
 3. **Right in VLC, wrong in Cinevia?** That would be a fault of ours. Please report title, DVD or MKV, and device ([[report-bug]]).
 
+## performance-check | Checking the speed of disk, server, network and device
+? Is my network fast enough for 4K? | performance check | measure the speed | speed test | find the bottleneck | why does it buffer, where is the weak point | export the results
+@ PerformanceRules.swift, PerformancePage.swift, protocol/openapi.yaml /performance
+**From server {{timesServer}} and app {{timesApp}}:** in the app Settings, **Performance**, **Check Performance …**, **Start Check**. It takes about a minute, works only at home and only while no film is playing.
+
+It measures disks, server, network and this device, one after the other and together with a film from your library. You see whether DVD, Blu-ray and 4K play smoothly, which part slows things down, and what helps. Do it on the device that stutters, at the place where it stands.
+
+**Playback log:** every playback leaves a short note on your server: stalls with their cause and the seconds before. That shows what a single measurement misses. On by default, kept for 30 days, only on your own server; the switch is on the same page.
+
+**Export:** PDF, picture, Excel, web page, text, JSON, CSV or everything as ZIP. On Apple TV a QR code appears; the phone fetches the files in the same network while the page is open. For a forum or our support switch on **Leave Out Names**.
+
+An assistant connected with your server reads the results (`read_performance`), but cannot start a check.
+
 ## stutter | A film stutters
 ? Why does a film stutter? | judder | not smooth | buffering | film stops to load
 @ Setup.swift:44-61, PlaybackView.swift:1181, docs/server.md
+**First, from server {{timesServer}} and app {{timesApp}}:** let the app find the cause, Settings, **Performance** ([[performance-check]]).
+
 **Slight, regular judder in camera pans:** the TV runs at 60 Hz and the film has 24 pictures. Apple TV: Settings, Video and Audio, **Match Content**, switch on "Match Frame Rate" and "Match Dynamic Range". In the app: Settings, Playback, "Match Frame Rate". The player explains it under "Why 60 Hz?".
 
 **Stops to load:** the network is too slow. Server and Apple TV by cable; for testing play a Blu-ray instead of 4K ([[wifi-or-cable]]). Does it stop only at one spot? Then the file may be damaged there; the server finds such places itself.

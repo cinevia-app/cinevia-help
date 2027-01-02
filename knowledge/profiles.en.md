@@ -20,7 +20,22 @@ The rating is only the German FSK from Wikidata; **American and other ratings (P
 
 **Only certain films:** in the kids area set the child's "Visible" to "Only What I Release", then choose **For Kids** on the page of each film or show. Older versions cannot do that. **Not possible:** blocking by genre (all horror films).
 
-**Fixed viewing times** (nothing after 7 pm) do not exist in Cinevia. On iPhone, iPad and Mac Apple's Screen Time can do it; Apple TV has no such schedule.
+**Viewing times and an amount per day** (nothing after 7 pm, two episodes a day): in the kids area, from server {{timesServer}} and app {{timesApp}} ([[time-rules]]).
+
+## time-rules | Time rules for children
+? Can I limit how long my child watches? | screen time | viewing times, nothing after 7 pm | only two episodes a day | bedtime | more time today | movie night
+@ protocol/openapi.yaml KidsTimes, KidsTimeViews.swift
+**Yes, from server {{timesServer}} and app {{timesApp}},** per child and off by default: in the app Settings, **Kids**, choose the child, **Time Rules**.
+
+- **Per day:** films and episodes, or minutes. **From, Until:** the hours in which watching is allowed. Both separately for school days and the weekend.
+- **Never in the middle of a scene:** an episode runs to its end, a film to the end of the chapter, at most 15 minutes longer. The film goes on there the next day.
+- **An exception for today:** on the child's device Settings, **For Parents**, parent PIN: 30 more minutes, one more episode, no limit today, or watching together without counting.
+
+It counts over all devices of the child, but only in Cinevia; other apps are not limited. On iPhone, iPad and Mac Apple's Screen Time can do that. Cinevia keeps no list of what the child watched for it, only what is used up today.
+
+**Your own profile on the same device:** with **PIN at Every Start** (Settings, Kids) it opens only with the parent PIN.
+
+Older versions have no time rules. First set up the child: [[child-profile]].
 
 ## child-profile | Creating a child's profile
 ? How do I create a child's profile? | add profile | kids profile | set up the kids area | child cannot leave its profile | release a film for my child

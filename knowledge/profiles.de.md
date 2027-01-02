@@ -18,7 +18,21 @@ Die Freigabe ist nur die deutsche FSK aus Wikidata; **amerikanische und andere A
 
 **Nur bestimmte Filme:** im Kinderbereich beim Kind „Sichtbar“ auf „Nur was ich freigebe“ stellen, dann auf der Seite jedes Films oder jeder Serie **Für Kinder** wählen. Ältere Fassungen können das nicht. **Nicht möglich:** nach Genre sperren (alle Horrorfilme).
 
-**Feste Fernsehzeiten** (nichts nach 19 Uhr) gibt es in Cinevia nicht. Auf iPhone, iPad und Mac kann das Apples Bildschirmzeit; der Apple TV hat so einen Zeitplan nicht.
+**Feste Fernsehzeiten und eine Menge am Tag** (nichts nach 19 Uhr, zwei Folgen am Tag): im Kinderbereich, ab Server {{timesServer}} und App {{timesApp}} ([[time-rules]]).
+
+## time-rules | Zeitregeln für Kinder
+? Kann ich begrenzen, wie lange mein Kind schaut? | Bildschirmzeit | Fernsehzeiten, nichts nach 19 Uhr | nur zwei Folgen am Tag | Schlafenszeit | heute mehr Zeit | Filmabend
+**Ja, ab Server {{timesServer}} und App {{timesApp}},** je Kind und ab Werk aus: in der App Einstellungen, **Kinder**, das Kind wählen, **Zeitregeln**.
+
+- **Am Tag:** Filme und Folgen oder Minuten. **Ab, Bis:** die Uhrzeiten, in denen Schauen geht. Beides getrennt für Schultage und Wochenende.
+- **Nie mitten in der Szene:** Eine Folge läuft zu Ende, ein Film bis zum Kapitelende, höchstens 15 Minuten länger. Am nächsten Tag geht der Film dort weiter.
+- **Ausnahme für heute:** auf dem Gerät des Kindes Einstellungen, **Für Eltern**, Eltern-PIN: 30 Minuten mehr, 1 Folge mehr, heute ohne Limit oder zusammen schauen, ohne dass es zählt.
+
+Gezählt wird über alle Geräte des Kindes, aber nur in Cinevia; andere Apps sind nicht begrenzt. Auf iPhone, iPad und Mac kann das Apples Bildschirmzeit. Cinevia führt dafür keine Liste, was das Kind geschaut hat, nur was heute verbraucht ist.
+
+**Dein eigenes Profil auf demselben Gerät:** Mit **PIN bei jedem Start** (Einstellungen, Kinder) öffnet es nur mit der Eltern-PIN.
+
+Ältere Fassungen haben keine Zeitregeln. Zuerst das Kind einrichten: [[child-profile]].
 
 ## child-profile | Ein Kinderprofil anlegen
 ? Wie lege ich ein Kinderprofil an? | Profil hinzufügen | Kinderbereich einrichten | Kind soll sein Profil nicht verlassen | einen Film für mein Kind freigeben
